@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://8lidg4hqe43w"]
 
-[ext_resource type="Texture2D" uid="uid://dd860n3iw55m1" path="res://icon.svg" id="1_rupst"]
+[ext_resource type="Texture2D" uid="uid://c7hbjhlrfcw6h" path="res://WalkerBot_ICON44.png" id="1_rupst"]
 
 [node name="Node2D" type="Node2D" unique_id=1229801358]
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1653568377]
-position = Vector2(916, 491)
+[node name="WalkerBotIcon44" type="Sprite2D" parent="." unique_id=323092790]
+position = Vector2(995, 507)
 texture = ExtResource("1_rupst")
