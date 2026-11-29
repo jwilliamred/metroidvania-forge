@@ -1,9 +1,100 @@
 [gd_scene format=3 uid="uid://8lidg4hqe43w"]
 
-[ext_resource type="Texture2D" uid="uid://c7hbjhlrfcw6h" path="res://WalkerBot_ICON44.png" id="1_rupst"]
+[ext_resource type="PackedScene" uid="uid://cfa3xni5hj64u" path="res://player/player.tscn" id="1_rupst"]
 
-[node name="Node2D" type="Node2D" unique_id=1229801358]
+[sub_resource type="Gradient" id="Gradient_edjgo"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
 
-[node name="WalkerBotIcon44" type="Sprite2D" parent="." unique_id=323092790]
-position = Vector2(995, 507)
-texture = ExtResource("1_rupst")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xdrrh"]
+gradient = SubResource("Gradient_edjgo")
+width = 32
+height = 32
+fill_from = Vector2(1, 0)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hadg8"]
+size = Vector2(32, 32)
+
+[sub_resource type="Gradient" id="Gradient_rupst"]
+offsets = PackedFloat32Array(0.1686587, 1)
+colors = PackedColorArray(0, 0.47058824, 0.47058824, 0, 0, 0.75967926, 0.7596793, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hadg8"]
+gradient = SubResource("Gradient_rupst")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xdrrh"]
+size = Vector2(64, 64)
+
+[node name="Playground" type="Node2D" unique_id=1229801358]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1197584033]
+position = Vector2(962.99994, 1023.9999)
+scale = Vector2(61.25, 5.3199983)
+texture = SubResource("GradientTexture2D_xdrrh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=1846648731]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1891626683]
+shape = SubResource("RectangleShape2D_hadg8")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=48651260]
+position = Vector2(1283, 925)
+scale = Vector2(13.610002, 11.039996)
+texture = SubResource("GradientTexture2D_xdrrh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D4" unique_id=737066665]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D4/StaticBody2D" unique_id=559106744]
+shape = SubResource("RectangleShape2D_hadg8")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=109101534]
+position = Vector2(86.00001, 501)
+rotation = 1.5707964
+scale = Vector2(28.257998, 5.3199983)
+texture = SubResource("GradientTexture2D_xdrrh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D3" unique_id=792755433]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D3/StaticBody2D" unique_id=15552850]
+shape = SubResource("RectangleShape2D_hadg8")
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=1659043769]
+position = Vector2(1845, 497)
+rotation = 1.5707964
+scale = Vector2(30.697998, 5.3199983)
+texture = SubResource("GradientTexture2D_xdrrh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D5" unique_id=552342261]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D5/StaticBody2D" unique_id=1319538302]
+shape = SubResource("RectangleShape2D_hadg8")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1465468075]
+position = Vector2(303, 933)
+rotation = 0.34530246
+scale = Vector2(19.994202, 5.3199983)
+texture = SubResource("GradientTexture2D_xdrrh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D2" unique_id=523364719]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=1865496240]
+shape = SubResource("RectangleShape2D_hadg8")
+
+[node name="Player" parent="." unique_id=746586402 instance=ExtResource("1_rupst")]
+position = Vector2(908, 939)
+
+[node name="OneWayPlatform" type="Sprite2D" parent="." unique_id=1208175417]
+position = Vector2(1629, 766)
+scale = Vector2(3.421875, 0.578125)
+texture = SubResource("GradientTexture2D_hadg8")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="OneWayPlatform" unique_id=346732463]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OneWayPlatform/StaticBody2D" unique_id=165461182]
+shape = SubResource("RectangleShape2D_xdrrh")
+one_way_collision = true
