@@ -41,7 +41,7 @@ texture = SubResource("GradientTexture2D_xdrrh")
 shape = SubResource("RectangleShape2D_hadg8")
 
 [node name="Sprite2D4" type="Sprite2D" parent="." unique_id=48651260]
-position = Vector2(1283, 925)
+position = Vector2(1283, 842)
 scale = Vector2(13.610002, 11.039996)
 texture = SubResource("GradientTexture2D_xdrrh")
 
@@ -62,7 +62,7 @@ texture = SubResource("GradientTexture2D_xdrrh")
 shape = SubResource("RectangleShape2D_hadg8")
 
 [node name="Sprite2D5" type="Sprite2D" parent="." unique_id=1659043769]
-position = Vector2(1845, 497)
+position = Vector2(1846, 497.00006)
 rotation = 1.5707964
 scale = Vector2(30.697998, 5.3199983)
 texture = SubResource("GradientTexture2D_xdrrh")
@@ -87,7 +87,7 @@ shape = SubResource("RectangleShape2D_hadg8")
 position = Vector2(908, 939)
 
 [node name="OneWayPlatform" type="Sprite2D" parent="." unique_id=1208175417]
-position = Vector2(1629, 766)
+position = Vector2(1629, 684.86)
 scale = Vector2(3.421875, 0.578125)
 texture = SubResource("GradientTexture2D_hadg8")
 

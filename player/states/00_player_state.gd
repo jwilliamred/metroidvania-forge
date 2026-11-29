@@ -8,10 +8,9 @@ var next_state : PlayerState
 #region /// state references
 @onready var idle: PlayerStateIdle = %Idle
 @onready var run: PlayerStateRun = %Run
-@onready var jump: PlayerStateJump = %Jump
 @onready var fall: PlayerStateFall = %Fall
 @onready var crouch: PlayerStateCrouch = %Crouch
-@onready var one_way_platform_raycast: RayCast2D = $OneWayPlatformRaycast
+@onready var jump: PlayerStateJump = %Jump
 #endregion
 
 # what happens when the state is initialized

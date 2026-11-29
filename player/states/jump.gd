@@ -1,7 +1,7 @@
 class_name PlayerStateJump
 extends PlayerState
 
-@export var jump_velocity : float = 1000
+@export var jump_velocity : float = 1200
 
 # what happens when the state is initialized
 func init() -> void:
@@ -9,7 +9,7 @@ func init() -> void:
 	
 #what happens when we enter the state
 func enter() -> void:
-	#play animation
+	player.animation_player.play("jump")
 	player.velocity.y = -jump_velocity
 	player.add_debug_indicator( Color.LIME_GREEN )
 	pass
