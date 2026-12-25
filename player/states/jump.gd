@@ -10,13 +10,22 @@ func init() -> void:
 #what happens when we enter the state
 func enter() -> void:
 	player.animation_player.play("jump")
+	player.animation_player.pause()
 	player.velocity.y = -jump_velocity
-	player.add_debug_indicator( Color.LIME_GREEN )
+	#player.add_debug_indicator( Color.LIME_GREEN )
+	
+	# check if this is a buffer jump
+	# if it is, handle jump button release condition retroactively
+	if player.previous_state == fall and not Input. is_action_pressed("jump"):
+		await get_tree().physics_frame
+		player.velocity.y *= 0.35
+		player.change_state( fall )
+		pass
 	pass
 	
 #what happens when we exit the state
 func exit() -> void:
-	player.add_debug_indicator( Color.YELLOW )
+	#player.add_debug_indicator( Color.YELLOW )
 	pass
 	
 func handle_input( event : InputEvent ) -> PlayerState:
@@ -27,6 +36,7 @@ func handle_input( event : InputEvent ) -> PlayerState:
 
 # what happens each process tick in this state
 func process( _delta: float ) -> PlayerState:
+	set_jump_frame()
 	return next_state	
 
 # what happens each physics_process tick in this state
@@ -37,3 +47,8 @@ func physics_process( _delta: float ) -> PlayerState:
 		return fall
 	player.velocity.x = player.direction.x * player.move_speed
 	return next_state
+	
+func set_jump_frame() -> void:
+	var frame : float = remap(player.velocity.y, -jump_velocity, 0.0, 0.0, 0.5)
+	player.animation_player.seek(frame, true)
+	pass

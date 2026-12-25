@@ -13,6 +13,7 @@ const DEBUG_JUMP_INDICATOR = preload("uid://1n5lkptfbcul")
 
 #region /// export variables
 @export var move_speed : float = 600
+@export var max_fall_velocity : float = 1500
 #endregion
 
 #region /// state machine variables
@@ -47,8 +48,8 @@ func _process(_delta: float ) -> void:
 
 func _physics_process( _delta: float ) -> void:
 	velocity.y += gravity * _delta * gravity_multiplier
+	velocity.y = clampf(velocity.y, -2000.0, max_fall_velocity)
 	move_and_slide()
-	
 	change_state( current_state.physics_process( _delta ) )
 	pass
 	
